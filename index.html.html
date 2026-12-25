@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyQuest 7.1 – Dein Lernabenteuer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e36;--panel2:#202d4d;--line:#344365;--text:#f1f5ff;--muted:#a9b5d0;--blue:#6e9cff;--cyan:#69e4ef;--gold:#ffd36b;--green:#73dfa0;--red:#ff778c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#283e78 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select{font:inherit}main{width:min(1120px,94vw);margin:25px auto 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-size:1.5rem;font-weight:900;letter-spacing:.3px}.brand span{color:var(--cyan)}.topright{display:flex;gap:9px;flex-wrap:wrap}.chip{padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:#111a30;color:var(--muted);font-size:.84rem}
+.profile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:linear-gradient(120deg,#1d315a,#151d35);border:1px solid #465b8c;border-radius:20px;padding:17px 20px;margin-bottom:18px}.eyebrow{font-size:.75rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--cyan);font-weight:800}.profile h1{font-size:1.7rem;margin:2px 0}.profile p{margin:0;color:var(--muted)}.profileicon{font-size:2.4rem;border:1px solid #617ab0;background:#263f70;border-radius:18px;width:66px;height:66px;display:grid;place-items:center}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:16px}.nav{display:flex;flex-direction:column;gap:8px}.nav button{background:#151e36;border:1px solid var(--line);color:var(--text);text-align:left;padding:13px;border-radius:13px;font-weight:750}.nav button.active{background:#234c91;border-color:#80aaff;box-shadow:0 0 0 2px #6e9cff44}.content{min-width:0}.section{display:none}.section.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:2px 0 14px}.sectionhead h2{margin:0;font-size:1.45rem}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.subject{--accent:#6e9cff;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 23%,#18213b),#151d34 65%);border:1px solid color-mix(in srgb,var(--accent) 60%,#344365);border-radius:17px;padding:14px;cursor:pointer;transition:transform .15s,border-color .15s;min-width:0}.subject:hover{transform:translateY(-2px)}.subject.selected{outline:2px solid var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 28%,transparent)}.subjecttop{display:flex;align-items:center;gap:10px}.mascot{width:53px;height:53px;display:grid;place-items:center;border-radius:15px;background:color-mix(in srgb,var(--accent) 25%,#10182b);border:1px solid color-mix(in srgb,var(--accent) 55%,#344365);font-size:2rem;flex:none}.subject h3{margin:0;font-size:1.03rem}.type{font-size:.72rem;color:var(--muted)}.lvl{font-size:1.45rem;font-weight:900;margin:12px 0 4px}.bar{height:9px;border-radius:20px;background:#0a1224;border:1px solid #33415f;overflow:hidden}.bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:20px}.bartext{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:5px}.card{background:linear-gradient(145deg,#192440,#131b30);border:1px solid var(--line);border-radius:18px;padding:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.detailtop{display:flex;align-items:center;gap:13px;margin-bottom:12px}.detailtop .mascot{width:66px;height:66px;font-size:2.5rem}.detailtop h2{margin:0}.detailtop p{margin:0;color:var(--muted)}.gradegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.grade{padding:12px 6px;border-radius:12px;border:1px solid #ffffff22;color:#101626;font-weight:900;font-size:1.15rem;cursor:pointer}.g1{background:#6ee7a1}.g2{background:#a5e78d}.g3{background:#f5d36a}.g4{background:#ffa34f}.g5{background:#ff777d}.g6{background:#e94761}.grade:active{transform:scale(.97)}.reward{background:#0e172b;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.88rem}.reward div{display:flex;justify-content:space-between;gap:8px;margin:3px 0}.timer{text-align:center}.clock{font-size:clamp(2.5rem,8vw,4rem);font-weight:900;font-variant-numeric:tabular-nums;margin:12px 0}.field{width:100%;padding:11px 12px;background:#0c1529;border:1px solid var(--line);border-radius:11px;color:var(--text);margin:6px 0 12px}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}button.primary{background:linear-gradient(110deg,#7c6dff,#4c9fff);color:white;border:0;padding:11px 17px;border-radius:11px;font-weight:850;cursor:pointer}button.secondary{background:#202d4d;color:var(--text);border:1px solid var(--line);padding:10px 15px;border-radius:11px;font-weight:750;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0d162a;border:1px solid var(--line);padding:13px;border-radius:13px}.stat strong{font-size:1.5rem;display:block}.stat span{font-size:.8rem;color:var(--muted)}.notice{color:var(--gold);min-height:26px;margin-top:12px;font-weight:700}.log{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.footer{color:var(--muted);font-size:.8rem;margin-top:17px}.tiny{font-size:.78rem;color:var(--muted)}.avatar-art{width:118px;height:138px;display:block;margin:auto;filter:drop-shadow(0 8px 12px #0005)}.avatar-preview{background:radial-gradient(circle at 50% 25%,#3b527e,#182440 70%);border:1px solid #536a98;border-radius:20px;padding:18px;text-align:center}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.editor-field{background:#0d162a;border:1px solid var(--line);border-radius:13px;padding:11px}.editor-field label{display:block;font-weight:750;margin-bottom:5px}.editor-field select,.editor-field input[type=color]{width:100%;background:#172440;color:var(--text);border:1px solid #405477;border-radius:9px;padding:8px;min-height:40px}.editor-field input[type=color]{padding:3px;height:42px}.rank{display:inline-flex;align-items:center;gap:5px;border:1px solid #5b6d91;background:#172440;border-radius:99px;padding:4px 9px;font-size:.75rem;font-weight:800}.profile-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px}.@media(max-width:800px){.profile-layout{grid-template-columns:1fr}.editor-grid{grid-template-columns:1fr 1fr}}@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:10px 5px;font-size:.85rem}}@media(max-width:520px){.cards,.two{grid-template-columns:1fr}.profile{padding:14px}.top{align-items:flex-start;flex-direction:column}.nav{grid-template-columns:repeat(2,1fr)}}
+.xp-wrap{margin:8px auto 16px;max-width:560px;text-align:left}.xp-track{height:13px;border-radius:20px;background:#091226;border:1px solid #405477;overflow:hidden}.xp-fill{height:100%;width:0;background:linear-gradient(90deg,#7c6dff,#69e4ef);border-radius:20px;transition:width .6s ease}.xp-caption{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin:5px 2px}.frame-neon{border-color:#b36bff!important;box-shadow:0 0 24px #a855f788!important}.frame-ocean{border-color:#55c9ef!important;box-shadow:0 0 24px #38bdf888!important}.frame-rainbow{border:4px solid transparent!important;background:linear-gradient(#182440,#182440) padding-box,linear-gradient(90deg,#ff6b9d,#ffd36b,#73dfa0,#69e4ef,#9c86ff) border-box!important}.shop-item{background:linear-gradient(145deg,#192440,#111a30);border:1px solid var(--line);border-radius:16px;padding:15px}.shop-item .preview{font-size:2.5rem;text-align:center;padding:12px;border-radius:12px;background:#0d162a;margin-bottom:10px}.analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.grade-bar-row{display:grid;grid-template-columns:32px 1fr 30px;align-items:center;gap:8px;margin:9px 0}.grade-track{height:12px;background:#091226;border-radius:20px;overflow:hidden}.grade-track i{display:block;height:100%;border-radius:20px}.avatar-frame{border:4px solid #a87542!important;box-shadow:0 0 18px #a8754266}.frame-silver{border-color:#c5d2e3!important;box-shadow:0 0 18px #c5d2e366}.frame-gold{border-color:#ffd36b!important;box-shadow:0 0 22px #ffd36b88}.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.achievement{padding:12px;border:1px solid var(--line);border-radius:13px;background:#0d162a;text-align:center}.achievement.locked{filter:grayscale(1);opacity:.42}.achievement.unlocked{border-color:#b38aff;box-shadow:0 0 15px #8e6cff55;background:linear-gradient(145deg,#29214b,#111b34)}.achievement .ach-icon{font-size:1.8rem}.lock-hint{font-size:.75rem;color:var(--gold);margin-top:5px}.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}.confetti i{position:absolute;top:-20px;width:9px;height:14px;animation:fall 1.8s linear forwards}.level-toast{position:fixed;z-index:100;left:50%;top:18%;transform:translateX(-50%);background:#243967;border:1px solid #8daeff;padding:16px 22px;border-radius:16px;box-shadow:0 10px 40px #0009;font-weight:900;animation:pop .35s ease-out}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}@keyframes pop{from{opacity:0;transform:translate(-50%,-15px) scale(.8)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+</style></head>
+<body><main>
+<section id="setup" class="card" style="max-width:760px;margin:35px auto">
+<div class="eyebrow">Willkommen bei StudyQuest</div><h1 style="margin:5px 0 8px">Welche Fächer hast du?</h1>
+<p class="muted">Wähle deine Schulfächer aus. Nur diese erscheinen anschließend in deinem Inventar und im Lern-Timer.</p>
+<label for="username">Dein Username</label><input id="username" class="field" maxlength="24" placeholder="z. B. MinecraftPro123">
+<div id="subjectChoices" class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0"></div>
+<label for="customSubject">Eigenes Fach hinzufügen</label><div style="display:flex;gap:8px"><input id="customSubject" class="field" placeholder="z. B. Geografie" style="margin:6px 0"><button class="secondary" id="addCustom" type="button">Hinzufügen</button></div>
+<div id="setupNotice" class="notice"></div><button class="primary" id="saveSubjects" type="button">Meine Fächer übernehmen →</button>
+</section>
+<div id="app" style="display:none">
+<header class="top"><div class="brand">✦ Study<span>Quest</span></div><div class="topright"><div class="chip" id="totalTime">◷ 0h gelernt</div><div class="chip" id="totalLevels">⬆ 0 Level-ups</div></div></header>
+<section class="profile"><div><div class="eyebrow">Dein Lernabenteuer</div><h1>Deine Lernwelt</h1><p>Trainiere deine Fächer, sammle Level und schalte Erfolge frei.</p><p id="profileUsername" class="tiny"></p></div><div class="profileicon" id="headerAvatar">🎓</div></section>
+<div class="layout"><nav class="nav"><button class="active" data-tab="inventory">🧩 Fach-Inventar</button><button data-tab="timer">⏱ Lern-Timer</button><button data-tab="stats">📊 Statistiken</button><button data-tab="shop">🛍️ Avatar-Shop</button><button data-tab="analysis">📈 Noten-Analyse</button><button data-tab="profileTab">👤 Profil & Avatar</button></nav>
+<div class="content">
+<section class="section active" id="inventory"><div class="sectionhead"><div><div class="eyebrow">Deine Sammlung</div><h2>Fach-Inventar</h2></div><span class="tiny">Wähle ein Fach aus</span></div><div class="cards" id="cards"></div><div class="card" style="margin-top:14px" id="detail"></div></section>
+<section class="section" id="timer"><div class="sectionhead"><div><div class="eyebrow">Fokus-Modus</div><h2>Lern-Timer</h2></div></div><div class="card timer"><p class="muted">Wähle ein Fach und starte, wenn du wirklich lernst.</p><label for="timerSubject">Fach</label><select class="field" id="timerSubject"></select><div class="clock" id="clock">00:00:00</div><div class="xp-wrap"><div class="xp-track"><div class="xp-fill" id="timerXpFill"></div></div><div class="xp-caption"><span id="timerXpText">0 / 30 Lernminuten</span><span id="timerXpNext">Nächstes Level</span></div></div><div class="actions"><button class="primary" id="start">▶ Start</button><button class="secondary" id="pause" disabled>Ⅱ Pause</button><button class="secondary" id="finish" disabled>✓ Session speichern</button></div><div class="notice" id="notice">Die ersten Level erreichst du schneller. Ab Level 5 brauchst du jeweils 2 Stunden Lernzeit.</div></div></section>
+<section class="section" id="stats"><div class="sectionhead"><div><div class="eyebrow">Deine Entwicklung</div><h2>Statistiken</h2></div></div><div class="stats"><div class="stat"><strong id="studyHours">0h</strong><span>Gesamte Lernzeit</span></div><div class="stat"><strong id="allSessions">0</strong><span>Sessions</span></div><div class="stat"><strong id="allGrades">0</strong><span>Eingetragene Noten</span></div></div><div class="card" style="margin-top:14px"><h3>Letzte Aktivitäten</h3><div id="history" class="muted">Noch keine Aktivitäten.</div></div></section>
+<section class="section" id="shop"><div class="sectionhead"><div><div class="eyebrow">Dein Style</div><h2>🛍️ Avatar-Shop</h2></div><span class="chip" id="shopWallet">✨ 0 Sternenstaub</span></div><p class="muted">Verdiene Sternenstaub durch Lernzeit und kaufe neue Rahmen für deinen Avatar. Deine Käufe bleiben gespeichert.</p><div class="cards" id="shopItems"></div><div class="notice" id="shopNotice"></div></section>
+<section class="section" id="analysis"><div class="sectionhead"><div><div class="eyebrow">Deine Noten im Blick</div><h2>📈 Noten-Analyse</h2></div></div><div id="gradeAnalysis"></div></section>
+<section class="section" id="profileTab">
+ <div class="sectionhead"><div><div class="eyebrow">Dein Charakter</div><h2>Spielerprofil & Avatar</h2></div></div>
+ <div class="profile-layout">
+  <div class="card">
+   <div class="avatar-preview"><div id="avatarPreview"></div><h2 id="profileName">Spieler</h2><div id="overallRank" class="rank">🌱 Anfänger</div></div>
+   <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:12px">
+    <div class="stat"><strong id="profileTotalLevel">0</strong><span>Gesamt-Level-ups</span></div>
+    <div class="stat"><strong id="profileTotalHours">0h</strong><span>Lernzeit</span></div>
+   </div>
+   <p class="tiny">Deine Fächer haben jeweils eigene Level und Ränge.</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">🎨 Avatar gestalten</h3>
+   <p class="muted tiny">Wähle Haut, Haare, Augen, Kopfbedeckung und Jacke. Deine Auswahl wird automatisch gespeichert.</p>
+   <div class="editor-grid">
+    <div class="editor-field"><label for="skinColor">Hautfarbe</label><input id="skinColor" type="color" value="#c98f68"></div>
+    <div class="editor-field"><label for="hairStyle">Frisur</label><select id="hairStyle"><option value="short">Kurz</option><option value="medium">Mittellang</option><option value="long">Lang</option><option value="curly">Lockig</option><option value="wavy">Wellig</option><option value="braids">Zöpfe (Level 5)</option><option value="bald">Keine Haare</option></select></div>
+    <div class="editor-field"><label for="hairColor">Haarfarbe</label><input id="hairColor" type="color" value="#38251f"></div>
+    <div class="editor-field"><label for="eyeColor">Augenfarbe</label><input id="eyeColor" type="color" value="#3976b8"></div>
+    <div class="editor-field"><label for="eyeShape">Augenform</label><select id="eyeShape"><option value="round">Rund</option><option value="almond">Mandelförmig</option><option value="wide">Groß & offen</option><option value="sleepy">Sanft / leicht geschlossen</option></select></div>
+    <div class="editor-field"><label for="mouthShape">Mundform</label><select id="mouthShape"><option value="smile">Lächeln</option><option value="small">Kleiner Mund</option><option value="neutral">Neutral</option><option value="open">Leicht geöffnet</option></select></div>
+    <div class="editor-field"><label for="headwear">Kopfbedeckung</label><select id="headwear"><option value="none">Keine</option><option value="cap">Kappe</option><option value="beanie">Mütze</option><option value="crown">Krone (Level 5)</option><option value="hijab">Kopftuch</option></select></div>
+    <div class="editor-field"><label for="jacketColor">Jackenfarbe</label><input id="jacketColor" type="color" value="#7665d9"></div>
+    <div class="editor-field"><label for="jacketStyle">Jacke</label><select id="jacketStyle"><option value="hoodie">Hoodie</option><option value="bomber">Bomberjacke</option><option value="denim">Jeansjacke</option><option value="varsity">Collegejacke</option><option value="galaxy">Galaxie-Jacke (Level 10)</option></select></div>
+   </div>
+   <div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="primary" id="saveAvatar">Avatar speichern</button><button class="secondary" id="randomAvatar">Zufällig gestalten</button></div>
+   <div class="tiny lock-hint" id="avatarLockHint">🔒 Besondere Items benötigen Fach-Level 5 oder 10. Jedes Fach kann die Freischaltung erfüllen.</div><div class="notice" id="avatarNotice"></div><div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="secondary" id="exportSave">💾 Spielstand sichern</button><button class="secondary" id="importSave">📂 Spielstand laden</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px" id="subjectManager"><h3>📚 Fächer verwalten</h3><p class="muted tiny">Du kannst jederzeit neue Fächer hinzufügen oder nicht mehr benötigte Fächer löschen. Andere Fächer und ihre Spielstände bleiben erhalten.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newSubjectName" class="field" maxlength="30" placeholder="Neues Fach, z. B. Geografie" style="flex:1;min-width:170px;margin:0"><input id="newSubjectEmoji" class="field" maxlength="4" placeholder="📖" aria-label="Fach-Emoji" style="width:78px;margin:0"><button class="primary" id="createSubject" type="button">＋ Fach hinzufügen</button></div><div id="subjectManageList" style="margin-top:12px;display:grid;gap:8px"></div><div id="subjectManageNotice" class="notice"></div></div>
+ <div class="card" style="margin-top:14px"><h3>🏆 Deine Erfolge</h3><div id="achievements" class="achievement-grid"></div></div><div class="card" style="margin-top:14px"><h3>Deine Fach-Ränge</h3><div id="rankList" class="cards"></div></div>
+</section>
+</div></div>
+<p class="footer">Dein Spielstand und Avatar werden lokal in diesem Browser gespeichert. Jedes Fach hat unbegrenzte Level: 1 Anfänger, 10 Gut, 50 Super, 100 Pro und 500 Legende. Beim Löschen der Browserdaten oder auf einem anderen Gerät kann er verloren gehen. StudyQuest verwendet eigens gedachte Maskottchen und keine Pokémon-Logos oder -Figuren. Der Anti-Cheat-Schutz läuft in dieser Offline-Datei nur lokal in diesem Browser und ist kein sicherer Online-Account-Schutz. <button class="secondary" id="reset" style="padding:5px 9px;font-size:.76rem">Spielstand zurücksetzen</button></p>
+</div>
+</main>
+<script>
+const catalog=[
+{id:'math',name:'Mathe',mascot:'⚡',kind:'Zahlen-Funken',color:'#579cff'},
+{id:'german',name:'Deutsch',mascot:'📚',kind:'Wort-Wesen',color:'#f06a91'},
+{id:'english',name:'Englisch',mascot:'🌍',kind:'Welten-Scout',color:'#65d69a'},
+{id:'french',name:'Französisch',mascot:'🦊',kind:'Sprachen-Fuchs',color:'#bd86ff'},
+{id:'cs',name:'Informatik',mascot:'🤖',kind:'Code-Bot',color:'#a47aff'},
+{id:'physics',name:'Physik',mascot:'🪐',kind:'Kosmos-Kern',color:'#f0c44f'},
+{id:'ethics',name:'Ethik',mascot:'🔮',kind:'Weisheitsgeist',color:'#55d4d0'},
+{id:'biology',name:'Biologie',mascot:'🌱',kind:'Natur-Keim',color:'#75c879'}
+];
+const KEY='studyquest-academy-v3';
+let subjects=[];
+const fresh=()=>({subjects:{},subjectInfo:{},sessions:0,history:[],achievements:{},setupDone:false,username:'',gradeClicks:[],lockedUntil:0,wallet:0,ownedShopItems:[],avatar:{skin:'#c98f68',hairStyle:'short',hair:'#38251f',eyes:'#3976b8',eyeShape:'round',mouthShape:'smile',headwear:'none',jacket:'#7665d9',jacketStyle:'hoodie'}});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}
+if(!data.subjectInfo)data.subjectInfo={};
+if(!Number.isFinite(data.wallet))data.wallet=0;
+if(!Array.isArray(data.ownedShopItems))data.ownedShopItems=[];
+if(!Array.isArray(data.gradeClicks))data.gradeClicks=[];
+if(!Number.isFinite(data.lockedUntil))data.lockedUntil=0;
+if(!data.username)data.username='';
+if(!data.avatar)data.avatar={skin:'#c98f68',hairStyle:'short',hair:'#38251f',eyes:'#3976b8',eyeShape:'round',mouthShape:'smile',headwear:'none',jacket:'#7665d9',jacketStyle:'hoodie'};
+if(!data.avatar.eyeShape)data.avatar.eyeShape='round';
+if(!data.avatar.mouthShape)data.avatar.mouthShape='smile';
+
+for(const info of Object.values(data.subjectInfo)){if(info && info.id && !catalog.some(s=>s.id===info.id))catalog.push(info)}
+if(!data.subjects)data.subjects={};
+subjects=catalog.filter(s=>Object.prototype.hasOwnProperty.call(data.subjects,s.id));
+for(const s of subjects){if(!data.subjects[s.id])data.subjects[s.id]={level:1,minutes:0,grades:[],points:0,gradeXP:0};if(!Number.isFinite(data.subjects[s.id].gradeXP))data.subjects[s.id].gradeXP=0;data.subjectInfo[s.id]=s;}
+let selected=subjects[0]?.id||'math',running=false,base=0,startAt=0,interval=null,lastGradeMessage='';
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+const shopItems=[{id:'frame-neon',name:'Neon-Rahmen',desc:'Ein leuchtender violetter Avatar-Rahmen.',price:35,icon:'💜',frame:'neon'},{id:'frame-ocean',name:'Ozean-Rahmen',desc:'Kühles Blau für deinen Charakter.',price:50,icon:'🌊',frame:'ocean'},{id:'frame-gold',name:'Gold-Rahmen',desc:'Ein glänzender goldener Rahmen.',price:75,icon:'👑',frame:'gold'},{id:'frame-rainbow',name:'Regenbogen-Rahmen',desc:'Bunte Farben für deinen Avatar.',price:100,icon:'🌈',frame:'rainbow'}];
+function addHistory(msg){data.history.unshift({msg,at:new Date().toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})});data.history=data.history.slice(0,30)}
+function subject(id){return subjects.find(s=>s.id===id)}
+function getRank(level){
+ if(level>=500)return {name:'Legende',icon:'👑'};
+ if(level>=100)return {name:'Pro',icon:'💎'};
+ if(level>=50)return {name:'Super',icon:'⭐'};
+ if(level>=10)return {name:'Gut',icon:'⚔️'};
+ return {name:'Anfänger',icon:'🌱'};
+}
+function levelThreshold(level){if(level<=1)return 30;if(level===2)return 90;if(level===3)return 180;if(level===4)return 300;return 300+(level-4)*120;}
+function levelFromMinutes(minutes){let level=1;while(minutes>=levelThreshold(level))level++;return level;}
+function progressFor(d){const current=Math.max(d.level||1,levelFromMinutes(d.minutes||0));const prev=current===1?0:levelThreshold(current-1);const next=levelThreshold(current);const value=Math.max(0,(d.minutes||0)-prev);return {level:current,done:Math.min(value,next-prev),need:next-prev,pct:Math.min(100,value/(next-prev)*100)};}
+function totalMinutes(){return subjects.reduce((a,s)=>a+(data.subjects[s.id]?.minutes||0),0)}
+function overallLevel(){return subjects.reduce((a,s)=>a+Math.max(0,(data.subjects[s.id]?.level||1)-1),0)+1}
+function showLevelUp(message){const toast=document.createElement('div');toast.className='level-toast';toast.textContent=message;document.body.appendChild(toast);const layer=document.createElement('div');layer.className='confetti';for(let i=0;i<55;i++){const bit=document.createElement('i');bit.style.left=Math.random()*100+'%';bit.style.background=['#ffd36b','#69e4ef','#9c86ff','#73dfa0','#ff778c'][i%5];bit.style.animationDelay=Math.random()*.5+'s';layer.appendChild(bit)}document.body.appendChild(layer);setTimeout(()=>{toast.remove();layer.remove()},2200)}
+const achievementDefs=[['first','🌱','Erster Schritt','Speichere deine erste Lern-Session.',()=>data.sessions>=1],['fiveHours','🔥','Fleißig','Erreiche 5 Stunden Gesamtlernzeit.',()=>totalMinutes()>=300],['allrounder','🌈','Allrounder','Erreiche Level 2 in drei Fächern.',()=>subjects.filter(s=>(data.subjects[s.id]?.level||1)>=2).length>=3]];
+function updateAchievements(){if(!data.achievements)data.achievements={};for(const [id] of achievementDefs){if(achievementDefs.find(x=>x[0]===id)[4]())data.achievements[id]=true;}const el=$('achievements');if(el)el.innerHTML=achievementDefs.map(([id,ico,name,desc])=>`<div class="achievement ${data.achievements[id]?'unlocked':'locked'}"><div class="ach-icon">${ico}</div><b>${name}</b><div class="tiny">${desc}</div><div class="tiny">${data.achievements[id]?'✓ Freigeschaltet':'🔒 Gesperrt'}</div></div>`).join('');}
+function refreshTimerProgress(){const d=data.subjects[selected];if(!d)return;const preview={...d,minutes:(d.minutes||0)+Math.floor(elapsed()/60)};const p=progressFor(preview);$('timerXpFill').style.width=p.pct+'%';$('timerXpText').textContent=`${Math.round(p.done)} / ${p.need} Lernminuten`; $('timerXpNext').textContent=`Level ${p.level+1}`;}
+function itemRequirement(kind,value){
+ const requiredLevel=(kind==='jacket'&&value==='galaxy')?10:5;
+ if(!data.avatarUnlocks)data.avatarUnlocks={};
+ const key=kind+'-'+value;
+ const qualified=subjects.filter(s=>(data.subjects[s.id]?.level||1)>=requiredLevel);
+ if(qualified.length&&!data.avatarUnlocks[key]){data.avatarUnlocks[key]=true;save();}
+ return {requiredLevel,subject:qualified[0]||null,unlocked:!!data.avatarUnlocks[key]};
+}
+function checkAvatarLocks(){
+ const controls=[['hairStyle','hair','braids'],['headwear','hat','crown'],['jacketStyle','jacket','galaxy']];
+ for(const [id,kind,lockedValue] of controls){const select=$(id);if(!select)continue;for(const opt of select.options){const val=opt.value;const gated=(kind==='hair'&&val==='braids')||(kind==='hat'&&val==='crown')||(kind==='jacket'&&val==='galaxy');if(!gated)continue;const req=itemRequirement(kind,val);opt.disabled=!req.unlocked;const base=opt.dataset.baseLabel||(opt.dataset.baseLabel=opt.textContent.replace(/ \(🔒.*\)$/,''));opt.textContent=base+(req.unlocked?'':` (🔒 Level ${req.requiredLevel} in einem Fach)`);}}
+ const hint=$('avatarLockHint');if(hint){hint.textContent='🔒 Zöpfe und Krone: Level 5 in einem beliebigen Fach. Galaxie-Jacke: Level 10 in einem beliebigen Fach. Du entscheidest selbst, mit welchem Fach du die Bedingung erfüllst.';}
+ const old=data.avatar;for(const [kind,val] of [['hair',old.hairStyle],['hat',old.headwear],['jacket',old.jacketStyle]]){const gated=(kind==='hair'&&val==='braids')||(kind==='hat'&&val==='crown')||(kind==='jacket'&&val==='galaxy');if(gated){const req=itemRequirement(kind,val);if(!req.unlocked){old[kind==='hair'?'hairStyle':kind==='hat'?'headwear':'jacketStyle']=kind==='hair'?'short':kind==='hat'?'none':'hoodie';}}}
+}
+function avatarSVG(a){
+ // Haare werden in zwei Ebenen gezeichnet: zuerst hinter dem Kopf,
+ // danach nur als schmaler oberer Haaransatz. So bleibt das Gesicht frei.
+ let hairBack='';
+ let hairTop='';
+ if(a.hairStyle==='braids'){
+   hairBack=`<path d="M31 49 Q25 16 60 15 Q95 16 89 49 L91 100 Q88 108 82 101 L79 72 L41 72 L38 101 Q32 108 29 100Z" fill="${a.hair}"/><g fill="${a.hair}" stroke="${a.hair}" stroke-width="1.5"><path d="M31 53 Q23 65 29 76 Q21 88 30 98 Q24 110 34 119 L40 115 Q33 105 40 97 Q32 86 39 77 Q32 66 38 57Z"/><path d="M89 53 Q97 65 91 76 Q99 88 90 98 Q96 110 86 119 L80 115 Q87 105 80 97 Q88 86 81 77 Q88 66 82 57Z"/></g><g fill="none" stroke="#ffffff55" stroke-width="1.4"><path d="M29 69l9 8-8 9 9 9-7 9 7 9M91 69l-9 8 8 9-9 9 7 9-7 9"/></g>`;
+   hairTop=`<path d="M29 48 Q25 16 60 15 Q95 16 91 48 Q78 39 60 42 Q42 39 29 48Z" fill="${a.hair}"/>`;
+ } else if(a.hairStyle==='long'){
+   hairBack=`<path d="M29 58 Q17 17 60 15 Q103 17 91 58 L96 116 Q88 124 78 111 L75 78 L45 78 L42 111 Q32 124 24 116Z" fill="${a.hair}"/>`;
+   hairTop=`<path d="M29 48 Q25 16 60 15 Q95 16 91 48 Q78 39 60 42 Q42 39 29 48Z" fill="${a.hair}"/>`;
+ } else if(a.hairStyle==='medium'){
+   hairBack=`<path d="M29 55 Q20 17 60 16 Q100 17 91 55 L88 91 L78 82 L76 73 L44 73 L42 83 L32 92Z" fill="${a.hair}"/>`;
+   hairTop=`<path d="M29 48 Q25 17 60 16 Q95 17 91 48 Q77 40 60 42 Q43 40 29 48Z" fill="${a.hair}"/>`;
+ } else if(a.hairStyle==='curly'){
+   hairBack=`<path d="M28 59 Q14 39 27 28 Q27 10 43 19 Q54 5 66 18 Q86 8 91 31 Q105 41 92 61 L84 77 L76 64 L44 64 L35 78Z" fill="${a.hair}"/>`;
+   hairTop=`<path d="M27 48 Q18 28 35 25 Q39 12 51 20 Q63 7 73 21 Q91 16 93 37 Q87 47 77 43 Q64 48 59 42 Q43 49 27 48Z" fill="${a.hair}"/>`;
+ } else if(a.hairStyle==='wavy'){
+   hairBack=`<path d="M29 56 Q18 17 60 16 Q102 17 91 56 L87 83 L78 73 L43 73 L33 84Z" fill="${a.hair}"/>`;
+   hairTop=`<path d="M29 48 Q23 17 60 16 Q97 17 91 48 Q82 43 76 48 Q67 40 60 47 Q49 40 42 48Z" fill="${a.hair}"/>`;
+ } else if(a.hairStyle==='short'){
+   hairBack=`<path d="M29 54 Q24 17 60 16 Q96 17 91 54 L85 67 L78 57 L42 57 L35 67Z" fill="${a.hair}"/>`;
+   hairTop=`<path d="M29 48 Q24 17 60 16 Q96 17 91 48 Q76 39 60 43 Q43 39 29 48Z" fill="${a.hair}"/>`;
+ }
+ const headwearBack=a.headwear==='hijab'?`<path d="M24 55 Q17 8 60 8 Q103 8 96 55 L94 111 Q60 132 26 111Z" fill="${a.jacket}"/>`:'';
+ const headwearFront=a.headwear==='cap'?`<path d="M25 42 Q30 12 60 13 Q89 14 95 42Z" fill="${a.jacket}"/><path d="M55 39 Q88 34 105 45 Q78 54 55 44Z" fill="${a.jacket}"/>`:
+ a.headwear==='crown'?`<path d="M30 43 L24 20 L43 33 L60 12 L77 33 L96 20 L90 44Z" fill="#ffd36b" stroke="#fff0ad" stroke-width="2"/><rect x="30" y="41" width="60" height="8" rx="3" fill="#d99b35"/>`:
+ a.headwear==='beanie'?`<path d="M27 43 Q27 10 60 10 Q93 10 93 43Z" fill="${a.jacket}"/><rect x="26" y="37" width="68" height="11" rx="5" fill="#e8e9f4"/>`:
+ a.headwear==='hijab'?`<path d="M31 49 Q34 17 60 17 Q86 17 89 49 L84 86 Q60 104 36 86Z" fill="none" stroke="${a.jacket}" stroke-width="10" stroke-linejoin="round"/>`:'';
+ const jacketShape=a.jacketStyle==='bomber'?'M20 133 Q23 100 42 95 L78 95 Q97 100 100 133Z':
+ a.jacketStyle==='denim'?'M20 133 L31 98 L46 92 L60 106 L74 92 L89 98 L100 133Z':
+ a.jacketStyle==='varsity'?'M18 133 L29 98 L45 93 L60 108 L75 93 L91 98 L102 133Z':'M18 133 Q22 98 42 94 L78 94 Q98 98 102 133Z';
+ return `<svg class="avatar-art" viewBox="0 0 120 145" role="img" aria-label="Dein selbst gestalteter Avatar">
+ <defs>
+  <linearGradient id="galaxyBase" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#11133f"/>
+   <stop offset="48%" stop-color="#34205f"/>
+   <stop offset="100%" stop-color="#101c45"/>
+  </linearGradient>
+  <radialGradient id="nebulaPink">
+   <stop offset="0%" stop-color="#ff69c8" stop-opacity=".95"/>
+   <stop offset="100%" stop-color="#a42cbb" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="nebulaBlue">
+   <stop offset="0%" stop-color="#40e7ee" stop-opacity=".9"/>
+   <stop offset="100%" stop-color="#3d52c9" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="galaxyJacketClip"><path d="${jacketShape}"/></clipPath>
+ </defs>
+ <path d="${jacketShape}" fill="${a.jacketStyle==='galaxy'?'url(#galaxyBase)':a.jacket}" stroke="#ffffff55" stroke-width="2"/>
+ ${a.jacketStyle==='galaxy'?`<g clip-path="url(#galaxyJacketClip)">
+  <rect x="16" y="90" width="88" height="48" fill="url(#galaxyBase)"/>
+  <ellipse cx="42" cy="111" rx="28" ry="17" fill="url(#nebulaPink)"/>
+  <ellipse cx="79" cy="119" rx="30" ry="18" fill="url(#nebulaBlue)"/>
+  <ellipse cx="67" cy="99" rx="19" ry="12" fill="url(#nebulaPink)" opacity=".7"/>
+  <g fill="#fff8d8">
+   <circle cx="29" cy="112" r="1.2"/><circle cx="39" cy="101" r=".9"/>
+   <circle cx="51" cy="119" r="1.1"/><circle cx="61" cy="108" r=".8"/>
+   <circle cx="72" cy="126" r="1.1"/><circle cx="84" cy="105" r="1.2"/>
+   <circle cx="94" cy="119" r=".8"/><circle cx="45" cy="130" r=".7"/>
+   <circle cx="67" cy="96" r=".8"/><circle cx="31" cy="126" r=".7"/>
+  </g>
+  <g stroke="#fff4c9" stroke-width=".8" stroke-linecap="round">
+   <path d="M29 119v4m-2-2h4M88 111v5m-2.5-2.5h5M57 96v3m-1.5-1.5h3"/>
+  </g>
+  <path d="M60 106L60 143M32 99L24 130M88 99L96 130" stroke="#d7d4ff" stroke-opacity=".55" stroke-width="1.2" fill="none"/>
+ </g>`:''}
+ ${headwearBack}
+ ${hairBack}
+ <path d="M48 91 L48 105 L72 105 L72 91" fill="${a.skin}"/>
+ <ellipse cx="60" cy="58" rx="32" ry="39" fill="${a.skin}" stroke="#ffffff33" stroke-width="1.5"/>
+ ${hairTop}
+ ${headwearFront}
+ ${(()=>{const eye=a.eyeShape||'round';const shapes={round:'<ellipse cx="47" cy="59" rx="4" ry="5"/><ellipse cx="73" cy="59" rx="4" ry="5"/>',almond:'<path d="M41 59 Q47 52 53 59 Q47 66 41 59Z"/><path d="M67 59 Q73 52 79 59 Q73 66 67 59Z"/>',wide:'<ellipse cx="47" cy="59" rx="5.2" ry="6.3"/><ellipse cx="73" cy="59" rx="5.2" ry="6.3"/>',sleepy:'<path d="M41 60 Q47 55 53 60" fill="none" stroke="'+a.eyes+'" stroke-width="3.5" stroke-linecap="round"/><path d="M67 60 Q73 55 79 60" fill="none" stroke="'+a.eyes+'" stroke-width="3.5" stroke-linecap="round"/>'};const pupils=eye==='sleepy'?'':'<circle cx="48" cy="59" r="1.5" fill="#172033"/><circle cx="74" cy="59" r="1.5" fill="#172033"/>';return `<g fill="${a.eyes}" stroke="${a.eyes}" stroke-width=".7">${shapes[eye]||shapes.round}</g>${pupils}`})()}
+ ${(()=>{const mouths={smile:'<path d="M52 77 Q60 84 68 77"/>',small:'<path d="M57 79 Q60 80 63 79"/>',neutral:'<path d="M53 79 L67 79"/>',open:'<ellipse cx="60" cy="80" rx="3.4" ry="4.2" fill="#7b3d42"/>'};return `<g fill="none" stroke="#7b3d42" stroke-width="2.5" stroke-linecap="round">${mouths[a.mouthShape||'smile']||mouths.smile}</g>`})()}
+ <path d="M60 106 L60 143" stroke="#ffffff55" stroke-width="2"/>
+ </svg>`;
+}
+function renderAvatar(){
+ const a=data.avatar;
+ checkAvatarLocks();const rankNow=getRank(overallLevel());$('avatarPreview').className='avatar-preview avatar-frame '+(a.frame==='neon'?'frame-neon':a.frame==='ocean'?'frame-ocean':a.frame==='gold'?'frame-gold':a.frame==='rainbow'?'frame-rainbow':(rankNow.name==='Legende'||rankNow.name==='Pro'?'frame-gold':rankNow.name==='Super'||rankNow.name==='Gut'?'frame-silver':''));$('avatarPreview').innerHTML=avatarSVG(a);
+ $('skinColor').value=a.skin;$('hairStyle').value=a.hairStyle;$('hairColor').value=a.hair;$('eyeColor').value=a.eyes;$('eyeShape').value=a.eyeShape||'round';$('mouthShape').value=a.mouthShape||'smile';$('headwear').value=a.headwear;$('jacketColor').value=a.jacket;$('jacketStyle').value=a.jacketStyle;
+ $('profileName').textContent=data.username||'Spieler';
+ const total=subjects.reduce((sum,s)=>sum+Math.max(0,data.subjects[s.id].level-1),0)+1;
+ const rank=getRank(total);$('overallRank').textContent=`${rank.icon} ${rank.name}`;
+ $('profileTotalLevel').textContent=total;$('profileTotalHours').textContent=(subjects.reduce((sum,s)=>sum+data.subjects[s.id].minutes,0)/60).toFixed(1)+'h';
+ updateAchievements();$('rankList').innerHTML=subjects.map(s=>{const r=getRank(data.subjects[s.id].level);return `<div class="subject" style="--accent:${s.color};cursor:default"><div class="subjecttop"><div class="mascot">${s.mascot}</div><div><h3>${s.name}</h3><div class="type">${r.icon} ${r.name}</div></div></div><div class="lvl">Level ${data.subjects[s.id].level}</div></div>`}).join('');
+}
+function readAvatarControls(){return {skin:$('skinColor').value,hairStyle:$('hairStyle').value,hair:$('hairColor').value,eyes:$('eyeColor').value,eyeShape:$('eyeShape').value,mouthShape:$('mouthShape').value,headwear:$('headwear').value,jacket:$('jacketColor').value,jacketStyle:$('jacketStyle').value,frame:data.avatar.frame||''};}
+function renderCards(){ $('cards').innerHTML=subjects.map(s=>{let d=data.subjects[s.id],pr=progressFor(d);return `<article class="subject ${selected===s.id?'selected':''}" data-id="${s.id}" style="--accent:${s.color}"><div class="subjecttop"><div class="mascot">${s.mascot}</div><div><h3>${s.name}</h3><div class="type">${s.kind}</div></div></div><div class="lvl">LEVEL ${pr.level}</div><div class="rank">${getRank(pr.level).icon} ${getRank(pr.level).name}</div><div class="bar"><i style="width:${pr.pct}%"></i></div><div class="bartext"><span>${Math.round(pr.done)} / ${pr.need} Lernmin.</span><span>${Math.floor(d.minutes/60)}h gesamt</span></div></article>`}).join('');document.querySelectorAll('.subject').forEach(el=>el.addEventListener('click',()=>{selected=el.dataset.id;renderCards();renderDetail()}))}
+function renderDetail(){let s=subject(selected),d=data.subjects[selected],pr=progressFor(d);const isLocked=data.lockedUntil>Date.now();$('detail').innerHTML=`<div class="detailtop"><div class="mascot" style="--accent:${s.color};background:${s.color}33;border:1px solid ${s.color}">${s.mascot}</div><div><div class="eyebrow">Fach-Status</div><h2>${s.name} · Level ${pr.level}</h2><p>${s.kind} · ${d.minutes} Lernminuten gesammelt</p><div class="rank">${getRank(d.level).icon} ${getRank(d.level).name}</div></div></div><div class="bar"><i style="width:${Math.round((d.gradeXP||0)*100)}%;background:${s.color}"></i></div><p class="tiny">${Math.round((d.gradeXP||0)*4)}/4 XP-Viertel bis Level ${pr.level+1} · ${d.minutes} Lernminuten gesammelt</p><h3>Noten eintragen</h3><p class="muted tiny">Noten verändern dein Level und deinen XP-Balken. Vier gleiche Noteneingaben innerhalb von 60 Sekunden lösen eine 7-tägige Sperre der Noteneingabe aus.</p><div id="gradeFeedback" class="notice" style="background:#0e172b;border:1px solid var(--line);border-radius:10px;padding:8px 10px">${d.lastGradeMessage || "Noch keine Note eingetragen."}</div><div class="gradegrid">${[1,2,3,4,5,6].map(n=>`<button class="grade g${n}" data-grade="${n}" title="Note ${n}" ${isLocked?"disabled":""}>${n}</button>`).join('')}</div><div class="reward"><strong>Noten-Belohnungen</strong><div><span>Note 1</span><b style="color:#6ee7a1">+1 Level</b></div><div><span>Note 2</span><b style="color:#a5e78d">+¾ XP-Balken</b></div><div><span>Note 3</span><b style="color:#f5d36a">+¼ XP-Balken</b></div><div><span>Note 4</span><b style="color:#ffa34f">−¼ XP-Balken</b></div><div><span>Note 5</span><b style="color:#ff777d">−1,5 Level</b></div><div><span>Note 6</span><b style="color:#e94761">−3 Level</b></div></div><p class="tiny">Punktestand in diesem Fach: <b>${d.points} Punkte</b></p><p class="tiny" style="margin-bottom:0">Eingetragene Noten: ${d.grades.length?d.grades.map(g=>`<b>${g}</b>`).join(' · '):'Noch keine'}</p>`;document.querySelectorAll('[data-grade]').forEach(b=>b.addEventListener('click',()=>addGrade(Number(b.dataset.grade))))}
+function addGrade(n){
+ const now=Date.now();
+ if(data.lockedUntil && now<data.lockedUntil){
+   const remaining=Math.ceil((data.lockedUntil-now)/86400000);
+   $('notice').textContent=`🔒 Noteneingabe gesperrt. Noch ungefähr ${remaining} Tag(e).`;
+   return;
+ }
+ data.gradeClicks=data.gradeClicks.filter(x=>now-x.at<60000);
+ const recentSame=data.gradeClicks.filter(x=>x.grade===n);
+ if(recentSame.length>=3){
+   data.lockedUntil=now+7*24*60*60*1000;save();renderDetail();
+   $('notice').textContent='🔒 Anti-Cheat: Zu viele gleiche Noten in 60 Sekunden. Noteneingabe für 7 Tage gesperrt.';
+   addHistory('Anti-Cheat: Noteneingabe für 7 Tage gesperrt (Spam-Verdacht)');save();return;
+ }
+ data.gradeClicks.push({grade:n,at:now});
+ const warning=recentSame.length===2;
+ let d=data.subjects[selected],s=subject(selected),levelBefore=d.level;
+ if(!Number.isFinite(d.gradeXP))d.gradeXP=0;
+ // XP werden in Viertelschritten gespeichert. 4 Viertel ergeben ein Level.
+ const deltaQuarters={1:4,2:3,3:1,4:-1,5:-6,6:-12}[n];
+ let totalQuarters=Math.max(0,((d.level-1)*4)+Math.round(d.gradeXP*4)+deltaQuarters);
+ d.level=1+Math.floor(totalQuarters/4);
+ d.gradeXP=(totalQuarters%4)/4;
+ const changeText={1:'+1 Level',2:'+¾ XP-Balken',3:'+¼ XP-Balken',4:'−¼ XP-Balken',5:'−1,5 Level',6:'−3 Level'}[n];
+ d.grades.push(n);
+ d.lastGradeMessage=warning?`⚠️ Warnung: Du hast diese Note gerade mehrfach eingetragen. Note ${n} wurde gespeichert.`:`✓ Note ${n} für ${s.name} gespeichert: ${changeText}.`;
+ addHistory(`${s.name}: Note ${n} eingetragen (${changeText})`);
+ save();renderAll();refreshTimerProgress();$('notice').textContent=d.lastGradeMessage;
+ if(d.level>levelBefore)showLevelUp(`🎉 ${s.name}: ${d.level-levelBefore} Level-up(s)!`);
+}
+
+let chosenIds=[];
+function renderChoices(){
+ const box=$('subjectChoices');
+ box.innerHTML=catalog.map(s=>`<label class="subject" style="--accent:${s.color};display:flex;align-items:center;gap:10px"><input type="checkbox" value="${s.id}" ${chosenIds.includes(s.id)?'checked':''} style="width:18px;height:18px;accent-color:${s.color}"><span class="mascot">${s.mascot}</span><span><b>${s.name}</b><br><span class="type">${s.kind}</span></span></label>`).join('');
+ box.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{if(input.checked&&!chosenIds.includes(input.value))chosenIds.push(input.value);else chosenIds=chosenIds.filter(id=>id!==input.value)}));
+}
+function addCustomSubject(){
+ const name=$('customSubject').value.trim();
+ if(!name){$('setupNotice').textContent='Gib zuerst einen Fachnamen ein.';return}
+ const id='custom-'+name.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-');
+ if(catalog.some(x=>x.id===id)){ $('setupNotice').textContent='Dieses Fach gibt es bereits.';return}
+ catalog.push({id,name,mascot:'📖',kind:'Eigenes Fach',color:'#70c9d8'});
+ chosenIds.push(id);$('customSubject').value='';renderChoices();$('setupNotice').textContent=`${name} wurde hinzugefügt.`;
+}
+function completeSetup(){
+ if(!chosenIds.length){$('setupNotice').textContent='Wähle mindestens ein Fach aus.';return}
+ subjects=catalog.filter(s=>chosenIds.includes(s.id));
+ data.subjectInfo=data.subjectInfo||{};for(const s of subjects){data.subjectInfo[s.id]=s;if(!data.subjects[s.id])data.subjects[s.id]={level:1,minutes:0,grades:[],points:0,gradeXP:0};}
+ data.username=$('username').value.trim().slice(0,24)||'Lernende/r';
+ data.setupDone=true;selected=subjects[0].id;save();
+ $('setup').style.display='none';$('app').style.display='block';
+ $('timerSubject').innerHTML=subjects.map(s=>`<option value="${s.id}">${s.mascot} ${s.name}</option>`).join('');
+ renderAll();clock();
+}
+$('addCustom').addEventListener('click',addCustomSubject);
+$('createSubject').addEventListener('click',createSubject);
+$('newSubjectName').addEventListener('keydown',e=>{if(e.key==='Enter')createSubject();});
+$('saveSubjects').addEventListener('click',completeSetup);
+renderChoices();
+function renderSubjectManager(){
+ const list=$('subjectManageList');if(!list)return;
+ list.innerHTML=subjects.map(s=>`<div class="log" style="align-items:center"><span><b>${s.mascot||'📖'} ${escapeHtml(s.name)}</b> <span class="tiny">· Level ${data.subjects[s.id]?.level||1}</span></span><button class="secondary" type="button" data-delete-subject="${escapeHtml(s.id)}" ${subjects.length<=1?'disabled title="Mindestens ein Fach muss bleiben"':''}>🗑 Löschen</button></div>`).join('');
+ list.querySelectorAll('[data-delete-subject]').forEach(btn=>btn.addEventListener('click',()=>deleteSubject(btn.dataset.deleteSubject)));
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function createSubject(){
+ const name=$('newSubjectName').value.trim();const emoji=$('newSubjectEmoji').value.trim()||'📖';
+ if(!name){$('subjectManageNotice').textContent='Bitte gib zuerst einen Fachnamen ein.';return;}
+ if(subjects.some(s=>s.name.toLocaleLowerCase('de')===name.toLocaleLowerCase('de'))){$('subjectManageNotice').textContent='Dieses Fach existiert bereits.';return;}
+ let id='custom-'+name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(id==='custom-')id='custom-fach';let baseId=id,n=2;while(data.subjects[id]||subjects.some(s=>s.id===id))id=baseId+'-'+n++;
+ const item={id,name,mascot:emoji,kind:'Eigenes Fach',color:['#70c9d8','#a47aff','#f06a91','#75c879','#f0c44f'][subjects.length%5]};
+ subjects.push(item);catalog.push(item);data.subjectInfo[id]=item;data.subjects[id]={level:1,minutes:0,grades:[],points:0,gradeXP:0};selected=id;
+ $('newSubjectName').value='';$('newSubjectEmoji').value='';save();refreshTimerOptions();renderAll();$('subjectManageNotice').textContent=`${name} wurde hinzugefügt!`;
+}
+function deleteSubject(id){
+ const s=subject(id);if(!s||subjects.length<=1)return;
+ if(!confirm(`Möchtest du „${s.name}“ wirklich löschen? Das Level, die Noten und die Lernzeit dieses Fachs werden entfernt. Andere Fächer bleiben erhalten.`))return;
+ if(running&&selected===id){pause();base=0;$('clock').textContent='00:00:00';}
+ subjects=subjects.filter(x=>x.id!==id);const catalogIndex=catalog.findIndex(x=>x.id===id);if(catalogIndex>=0)catalog.splice(catalogIndex,1);delete data.subjects[id];delete data.subjectInfo[id];
+ if(selected===id)selected=subjects[0].id;
+ save();refreshTimerOptions();renderAll();$('subjectManageNotice').textContent=`${s.name} wurde gelöscht. Die übrigen Fächer sind unverändert.`;
+}
+function refreshTimerOptions(){
+ $('timerSubject').innerHTML=subjects.map(s=>`<option value="${escapeHtml(s.id)}">${s.mascot||'📖'} ${escapeHtml(s.name)}</option>`).join('');
+ $('timerSubject').value=selected;
+}
+function renderShop(){
+ $('shopWallet').textContent=`✨ ${data.wallet||0} Sternenstaub`;
+ $('shopItems').innerHTML=shopItems.map(item=>{const owned=data.ownedShopItems.includes(item.id),active=data.avatar.frame===item.frame;return `<article class="shop-item"><div class="preview">${item.icon}</div><h3 style="margin:0 0 5px">${item.name}</h3><p class="tiny">${item.desc}</p><p><b>✨ ${item.price} Sternenstaub</b></p><button class="${owned?'secondary':'primary'}" data-shop-item="${item.id}" ${(!owned&&(data.wallet||0)<item.price)?'disabled':''}>${active?'✓ Ausgewählt':owned?'Anwenden':'Kaufen'}</button></article>`}).join('');
+ document.querySelectorAll('[data-shop-item]').forEach(btn=>btn.addEventListener('click',()=>{const item=shopItems.find(x=>x.id===btn.dataset.shopItem);if(!item)return;if(!data.ownedShopItems.includes(item.id)){if((data.wallet||0)<item.price)return;data.wallet-=item.price;data.ownedShopItems.push(item.id);addHistory(`Shop: ${item.name} gekauft`);}data.avatar.frame=item.frame;save();renderShop();renderAvatar();$('shopNotice').textContent=`✨ ${item.name} ist jetzt aktiv!`;}));
+}
+function renderGradeAnalysis(){
+ const all=subjects.flatMap(s=>(data.subjects[s.id]?.grades||[]).map(g=>({grade:Number(g),name:s.name,color:s.color})));
+ if(!all.length){$('gradeAnalysis').innerHTML='<div class="card"><h3>Noch keine Noten vorhanden</h3><p class="muted">Trage im Fach-Inventar deine ersten Noten ein. Danach erscheinen hier Durchschnitt, Verteilung und Fachvergleich.</p></div>';return;}
+ const avg=all.reduce((a,x)=>a+x.grade,0)/all.length,counts=[1,2,3,4,5,6].map(n=>all.filter(x=>x.grade===n).length),best=Math.min(...all.map(x=>x.grade)),worst=Math.max(...all.map(x=>x.grade));
+ const subjectRows=subjects.map(s=>{const gs=(data.subjects[s.id]?.grades||[]).map(Number);return {name:s.name,color:s.color,count:gs.length,avg:gs.length?gs.reduce((a,b)=>a+b,0)/gs.length:null};}).filter(x=>x.count).sort((a,b)=>a.avg-b.avg);
+ $('gradeAnalysis').innerHTML=`<div class="analysis-grid"><div class="stat"><strong>${avg.toFixed(2).replace('.',',')}</strong><span>Gesamtdurchschnitt · ${all.length} Noten</span></div><div class="stat"><strong>${best}</strong><span>Beste eingetragene Note</span></div><div class="stat"><strong>${worst}</strong><span>Schlechteste eingetragene Note</span></div></div><div class="two" style="margin-top:14px"><div class="card"><h3>Notenverteilung</h3>${counts.map((n,i)=>`<div class="grade-bar-row"><b>${i+1}</b><div class="grade-track"><i style="width:${all.length?n/all.length*100:0}%;background:${['#6ee7a1','#a5e78d','#f5d36a','#ffa34f','#ff777d','#e94761'][i]}"></i></div><span class="tiny">${n}×</span></div>`).join('')}</div><div class="card"><h3>Durchschnitt pro Fach</h3>${subjectRows.length?subjectRows.map(x=>`<div class="log"><span><b>${escapeHtml(x.name)}</b><br><span class="tiny">${x.count} Note(n)</span></span><b style="color:${x.color}">${x.avg.toFixed(2).replace('.',',')}</b></div>`).join(''):'Noch keine Fächer mit Noten.'}<p class="tiny">Kleinerer Durchschnitt = bessere Noten.</p></div></div>`;
+}
+function renderAll(){if(!subject(selected)&&subjects.length)selected=subjects[0].id;for(const s of subjects){const d=data.subjects[s.id];d.level=Math.max(1,d.level||1);if(!Number.isFinite(d.gradeXP))d.gradeXP=0;}renderCards();renderDetail();renderAvatar();renderSubjectManager();renderShop();renderGradeAnalysis();$('profileUsername').textContent=data.username?`Username: ${data.username}`:'';$('headerAvatar').innerHTML=avatarSVG(data.avatar).replace('class="avatar-art"','style="width:58px;height:65px"');let total=subjects.reduce((a,s)=>a+data.subjects[s.id].minutes,0);$('totalTime').textContent=`◷ ${Math.floor(total/60)}h ${total%60}min gelernt`;$('totalLevels').textContent=`⬆ ${subjects.reduce((a,s)=>a+Math.max(0,data.subjects[s.id].level-1),0)} Level-ups`;$('studyHours').textContent=(total/60).toFixed(1)+'h';$('allSessions').textContent=data.sessions;$('allGrades').textContent=subjects.reduce((a,s)=>a+data.subjects[s.id].grades.length,0);$('history').innerHTML=data.history.length?data.history.map(h=>`<div class="log"><span>${h.msg}</span><span class="tiny">${h.at}</span></div>`).join(''):'Noch keine Aktivitäten.';$('timerSubject').value=selected;refreshTimerProgress()}
+function elapsed(){return running?base+Math.floor((Date.now()-startAt)/1000):base}
+function clock(){let x=elapsed();$('clock').textContent=[Math.floor(x/3600),Math.floor(x%3600/60),x%60].map(v=>String(v).padStart(2,'0')).join(':');refreshTimerProgress()}
+function start(){if(running)return;selected=$('timerSubject').value;running=true;startAt=Date.now();$('start').disabled=true;$('pause').disabled=false;$('finish').disabled=false;$('notice').textContent=`Du lernst gerade: ${subject(selected).name}.`;interval=setInterval(clock,500)}
+function pause(){if(!running)return;base=elapsed();running=false;clearInterval(interval);$('start').disabled=false;$('pause').disabled=true;$('notice').textContent='Pausiert – du kannst später weitermachen.';clock()}
+function finish(){if(running){base=elapsed();running=false;clearInterval(interval)}let seconds=base;if(seconds<60){$('notice').textContent='Lerne mindestens eine Minute, bevor du speicherst.';return}let s=subject(selected),d=data.subjects[selected],oldLevel=Math.max(d.level||1,levelFromMinutes(d.minutes||0));let add=Math.floor(seconds/60);d.minutes+=add;const earned=Math.floor(add/5);data.wallet=(data.wallet||0)+earned;d.level=Math.max(oldLevel,levelFromMinutes(d.minutes));let levels=d.level-oldLevel;data.sessions++;updateAchievements();addHistory(`${s.name}: ${add} Lernminuten gespeichert${levels?` · +${levels} Level`:''}${earned?` · +${earned} Sternenstaub`:''}`);save();base=0;$('start').disabled=false;$('pause').disabled=true;$('finish').disabled=true;$('notice').textContent=`${levels?`🎉 Stark! ${s.name} steigt ${levels===1?'ein Level':levels+' Level'} auf! `:''}${add} Lernminuten gespeichert · +${earned} Sternenstaub.`;renderAll();clock();refreshTimerProgress();if(levels>0)showLevelUp(`🎉 Level-up! ${s.name} ist jetzt Level ${d.level}!`)}
+
+['skinColor','hairStyle','hairColor','eyeColor','eyeShape','mouthShape','headwear','jacketColor','jacketStyle'].forEach(id=>$(id).addEventListener('input',()=>{$('avatarPreview').innerHTML=avatarSVG(readAvatarControls())}));
+$('saveAvatar').addEventListener('click',()=>{data.avatar=readAvatarControls();save();renderAll();$('avatarNotice').textContent='✨ Dein Avatar wurde gespeichert!';});
+$('randomAvatar').addEventListener('click',()=>{const colors=['#38251f','#2b1d42','#d16a38','#e4c34d','#6a8fbd','#d8d8df','#3c7854'];const picks=arr=>arr[Math.floor(Math.random()*arr.length)];data.avatar={skin:picks(['#f5d5b8','#dda77d','#b97850','#8a5438','#593522','#352016']),hairStyle:picks(['short','medium','long','curly','wavy']),hair:picks(colors),eyes:picks(['#654321','#3976b8','#39834d','#777777','#58b8b0','#8c55a5']),eyeShape:picks(['round','almond','wide','sleepy']),mouthShape:picks(['smile','small','neutral','open']),headwear:picks(['none','cap','beanie','hijab']),jacket:picks(colors),jacketStyle:picks(['hoodie','bomber','denim','varsity'])};save();renderAll();$('avatarNotice').textContent='🎨 Zufälliger Avatar erstellt!';});
+
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+ if(b.dataset.tab==='timer')$('timerSubject').value=selected;
+ refreshTimerProgress();
+}));
+$('timerSubject').innerHTML=subjects.map(s=>`<option value="${s.id}">${s.mascot} ${s.name}</option>`).join('');$('timerSubject').addEventListener('change',e=>{selected=e.target.value;refreshTimerProgress();});$('start').addEventListener('click',start);$('pause').addEventListener('click',pause);$('finish').addEventListener('click',finish);
+$('exportSave').addEventListener('click',()=>{const backup={format:'StudyQuest-Backup',version:1,createdAt:new Date().toISOString(),localStorage:Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='StudyQuest-Backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);$('avatarNotice').textContent='💾 Backup wurde erstellt.';});
+$('importSave').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const backup=JSON.parse(await file.text());const entries=backup.localStorage||backup;if(!entries||typeof entries!=='object'||Array.isArray(entries))throw new Error('Ungültiges Backup');if(!confirm('Der aktuelle lokale Spielstand wird durch das Backup ersetzt. Vorher am besten einen Backup-Export erstellen. Fortfahren?'))return;for(const k of Object.keys(localStorage))localStorage.removeItem(k);for(const [k,v] of Object.entries(entries)){if(typeof v==='string')localStorage.setItem(k,v);else if(v!==null)localStorage.setItem(k,JSON.stringify(v));}alert('Spielstand importiert. StudyQuest wird neu geladen.');location.reload();}catch(err){alert('Backup konnte nicht geladen werden. Bitte eine gültige StudyQuest-JSON-Datei auswählen.');}finally{e.target.value='';}});
+$('reset').addEventListener('click',()=>{if(confirm('Möchtest du wirklich den gesamten StudyQuest-Spielstand löschen?')){clearInterval(interval);data=fresh();running=false;base=0;save();$('start').disabled=false;$('pause').disabled=true;$('finish').disabled=true;renderAll();clock();$('notice').textContent='Spielstand zurückgesetzt.'}});
+if(data.setupDone && subjects.length){
+ $('setup').style.display='none';$('app').style.display='block';
+ $('timerSubject').innerHTML=subjects.map(s=>`<option value="${s.id}">${s.mascot} ${s.name}</option>`).join('');
+ renderAll();clock();refreshTimerProgress();
+}else{
+ $('setup').style.display='block';$('app').style.display='none';
+}
+</script></body></html>
